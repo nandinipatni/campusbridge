@@ -1,115 +1,144 @@
-# CampusBridge
+# SkillSync — Campus Placement Management System
 
-CampusBridge is a campus placement management application designed to connect students, recruiters, and placement administrators through role-based workflows. It provides a centralised platform for managing student profiles, recruitment drives, job applications, and placement activities.
+**Repository:** [nandinipatni/campusbridge](https://github.com/nandinipatni/campusbridge)  
+**Project type:** Full-stack academic software engineering project  
+**Status:** Local implementation with documented manual verification; not deployed as a public production service.
 
-## Current Implementation
+SkillSync is a role-based campus placement management application that brings student profiles, recruiter workflows and placement administration into one platform. The repository is named **CampusBridge**; the application/report title is **SkillSync**.
 
-- **Frontend:** React 18, Vite, Tailwind CSS, React Router, Zustand, Axios
-- **Backend:** Java 21, Spring Boot 3.5.7, Spring JDBC, Spring Security
-- **Database:** MySQL 8 with schema definitions, views, triggers, stored procedures, functions, and indexes
-- **Authentication:** BCrypt password hashing and JWT-based bearer-token authentication
-- **Resume Processing:** Apache PDFBox for extracting text from uploaded PDF resumes
-- **Skill Matching:** Catalogue-based skill extraction and rule-based job matching
+## Product overview
 
-**Note:** Skill extraction and job matching in the current implementation use predefined catalogues and rule-based comparisons. They are not powered by machine-learning models.
+The application supports three user roles:
 
-## Key Workflows
+- **Students** — maintain a placement profile, upload a PDF resume, review catalogue skills extracted from the resume, browse jobs, view CGPA eligibility and rule-based skill-match information, apply and track application status.
+- **Recruiters / company users** — manage recruitment drives, publish job profiles, review applicants and move candidates through a hiring pipeline.
+- **Placement administrators** — review company approvals, monitor drives, manage the skill catalogue and view placement-related dashboard information.
 
-### Students
-- Register and manage their profiles.
-- Upload PDF resumes.
-- Browse available jobs and recruitment drives.
-- View skill-match information and eligibility.
-- Apply for opportunities and track application progress.
+## Application screenshots
 
-### Recruiters
-- Manage company profiles and recruitment activities.
-- Create and manage job postings.
-- Review applicants and their profiles.
-- Track candidates through the recruitment pipeline.
+The following screenshots are taken from the project's final academic report and show the locally demonstrated application interface.
 
-### Placement Administrators
-- Review and approve company registrations.
-- Monitor recruitment drives and placement activities.
-- Manage the skill catalogue.
-- Access placement-related administrative information.
+### Landing page
 
-## Technology Stack
+![SkillSync landing page](docs/screenshots/landing-page.png)
+
+### Student experience
+
+| Student dashboard | Student profile and resume workflow |
+|---|---|
+| ![Student dashboard](docs/screenshots/student-dashboard.png) | ![Student profile and resume upload](docs/screenshots/student-profile-resume.png) |
+
+### Recruiter and administrator experience
+
+| Recruiter dashboard | Placement administrator dashboard |
+|---|---|
+| ![Recruiter dashboard](docs/screenshots/recruiter-dashboard.png) | ![Placement administrator dashboard](docs/screenshots/placement-admin-dashboard.png) |
+
+### Skill catalogue management
+
+![Administrator skill library](docs/screenshots/skill-library.png)
+
+## Core capabilities
+
+- Role-aware registration, sign-in and access control.
+- Password hashing with BCrypt and JWT bearer-token authentication.
+- Student profile management and PDF resume upload.
+- Resume text extraction using Apache PDFBox.
+- Catalogue-based skill identification with student review/confirmation.
+- Job discovery with minimum-CGPA eligibility information.
+- Rule-based skill matching against job requirements.
+- Recruitment-drive and job-posting management.
+- Application submission, application history and duplicate-application prevention.
+- Recruiter candidate pipeline and application-stage updates.
+- Placement-administrator company approvals, drive monitoring and skill-library management.
+- MySQL relational schema with views, stored procedures, triggers and indexes.
+
+> **Matching approach:** Resume skill identification uses text matching against a predefined skill catalogue. Job matching uses rule-based comparisons and a database match-score function. These features are not presented as machine-learning or generative-AI functionality.
+
+## Technology stack
 
 | Layer | Technologies |
 |---|---|
-| Frontend | React, Vite, Tailwind CSS |
-| State Management | Zustand |
-| API Communication | Axios, REST APIs |
-| Backend | Java 21, Spring Boot |
+| Frontend | React 18, Vite, Tailwind CSS |
+| Client state and routing | Zustand, React Router |
+| API communication | Axios, REST APIs |
+| Backend | Java 21, Spring Boot 3.5.7, Spring JDBC |
 | Security | Spring Security, JWT, BCrypt |
-| Database | MySQL 8, Spring JDBC |
-| Resume Processing | Apache PDFBox |
-| Version Control | Git |
+| Database | MySQL 8 |
+| Resume processing | Apache PDFBox |
+| Version control | Git and GitHub |
 
-## Repository Structure
+## Architecture
+
+```mermaid
+flowchart LR
+    U[Student / Recruiter / Placement Officer] --> FE[React 18 + Vite frontend]
+    FE -->|HTTP REST requests + JWT| API[Spring Boot REST API]
+    API --> SEC[Spring Security + JWT validation]
+    SEC --> JDBC[Spring JDBC]
+    JDBC --> DB[(MySQL 8)]
+    API --> PDF[Apache PDFBox]
+    PDF --> API
+```
+
+The React client communicates with the Spring Boot backend through REST endpoints. The backend applies authentication and role-aware authorization, performs application logic and accesses MySQL through Spring JDBC. Apache PDFBox extracts text from uploaded PDF resumes; the extracted text is checked against the platform's skill catalogue.
+
+## Repository structure
 
 ```text
 CampusBridge/
-|
-|-- backend-java/
-|   |-- src/
-|   |   |-- main/
-|   |   |-- test/
-|   |-- pom.xml
-|   |-- .env.example
-|   |-- README.md
-|
-|-- database/
-|   |-- schema.sql
-|   |-- views.sql
-|   |-- triggers.sql
-|   |-- procedures.sql
-|   |-- indexes.sql
-|   |-- seed_demo.sql
-|
-|-- frontend/
-|   |-- src/
-|   |-- package.json
-|   |-- package-lock.json
-|   |-- vite.config.js
-|
-|-- scripts/
-|   |-- run-java-backend.cmd
-|   |-- run-react-frontend.cmd
-|
-|-- .gitignore
-|-- LICENSE
-|-- README.md
+├── backend-java/
+│   ├── src/main/java/com/skillsync/
+│   │   ├── config/
+│   │   ├── controller/
+│   │   ├── exception/
+│   │   ├── security/
+│   │   └── util/
+│   ├── src/main/resources/
+│   ├── src/test/
+│   ├── .env.example
+│   └── pom.xml
+├── database/
+│   ├── schema.sql
+│   ├── views.sql
+│   ├── triggers.sql
+│   ├── procedures.sql
+│   ├── indexes.sql
+│   └── seed_demo.sql
+├── frontend/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── lib/
+│   │   ├── pages/
+│   │   └── store/
+│   ├── package.json
+│   └── vite.config.js
+├── scripts/
+├── docs/
+│   └── screenshots/
+└── README.md
 ```
 
-## Prerequisites
+## Run locally
 
-Ensure the following tools are installed:
+### Prerequisites
 
 - JDK 21 or later
 - Apache Maven 3.9 or later
 - MySQL 8 or later
-- Node.js 20 or later
-- npm
+- Node.js 20 or later and npm
 - Git
 
-## Local Setup
-
-### 1. Clone the Repository
+### 1. Clone the repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/CampusBridge.git
-cd CampusBridge
+git clone https://github.com/nandinipatni/campusbridge.git
+cd campusbridge
 ```
 
-Replace `YOUR_USERNAME` with the GitHub account hosting the repository.
+### 2. Create and initialise a development database
 
-### 2. Configure the Database
-
-Create a local MySQL database and a dedicated database user.
-
-Run the SQL scripts against a **fresh development database** in the following order:
+Create a local MySQL database and a dedicated development user. Execute the scripts against a **fresh development database**, in this order:
 
 ```text
 database/schema.sql
@@ -120,35 +149,27 @@ database/indexes.sql
 database/seed_demo.sql
 ```
 
-**Important:** `schema.sql` contains destructive `DROP TABLE IF EXISTS` statements. Running it may delete existing tables and their data. Do not execute it against a database containing information you need to preserve.
+**Warning:** `schema.sql` contains `DROP TABLE IF EXISTS` statements. Running it can delete existing tables and data. Never run it against a database containing information you need to preserve.
 
-### 3. Configure Backend Environment Variables
+### 3. Configure backend environment variables
 
-Refer to:
-
-```text
-backend-java/.env.example
-```
-
-Set the required environment variables in your local environment:
+Use `backend-java/.env.example` as a reference. Set these variables in your local shell/environment; the application does not automatically load a `.env` file unless you configure a loader separately.
 
 | Variable | Purpose |
 |---|---|
-| `SERVER_PORT` | Backend server port |
+| `SERVER_PORT` | Backend port (default: `8000`) |
 | `DB_URL` | MySQL JDBC connection URL |
 | `DB_USER` | Database username |
 | `DB_PASSWORD` | Database password |
-| `JWT_SECRET` | Secret used for JWT signing |
-| `JWT_EXPIRATION_MS` | JWT expiration duration |
-| `UPLOAD_DIR` | Resume upload directory |
+| `JWT_SECRET` | JWT signing secret; use a strong random secret of at least 32 bytes |
+| `JWT_EXPIRATION_MS` | Token expiry in milliseconds |
+| `UPLOAD_DIR` | Local resume upload directory |
 
-Use a unique database password and a cryptographically secure JWT secret of at least 32 bytes.
+Do not commit real credentials, local `.env` files, personal resumes or production secrets.
 
-Do not commit real credentials, local `.env` files, or production secrets.
+### 4. Start the backend
 
-### 4. Start the Backend
-
-Open a terminal in the project root and run:
+From the repository root:
 
 ```bash
 cd backend-java
@@ -156,11 +177,11 @@ mvn clean test
 mvn spring-boot:run
 ```
 
-The backend is configured to use port `8000` by default.
+The backend uses port `8000` by default.
 
-### 5. Start the Frontend
+### 5. Start the frontend
 
-Open a second terminal:
+Open a second terminal from the repository root:
 
 ```bash
 cd frontend
@@ -168,57 +189,39 @@ npm ci
 npm run dev
 ```
 
-Vite will print the local development URL in the terminal.
+Vite prints the local development URL (typically `http://localhost:5173`). The frontend API client is configured for `http://localhost:8000/api` in `frontend/src/lib/axios.js`.
 
-### 6. Connect the Frontend and Backend
+## Verification notes
 
-The frontend currently targets:
+The final project report records local browser/API/database checks for the demonstrated workflows. Reported observations include:
 
-```text
-http://localhost:8000/api
-```
+| Workflow | Evidence recorded in the project report |
+|---|---|
+| Student and company sign-in | Successful role-specific sign-in observed |
+| Resume upload and extraction | Upload returned HTTP 200; 11 catalogue skills displayed and persisted after refresh |
+| Job discovery and eligibility | Five opportunities displayed; CGPA eligibility labels observed |
+| Skill matching | A 100% rule-based score displayed for the tested student/job case |
+| Application submission | Successful application response observed |
+| Duplicate application | Second submission rejected with an “Already applied” response |
+| Recruiter pipeline | Four demonstration candidates displayed across application stages |
+| Administrator workflows | Dashboard, company approvals, drive monitor and skill library screens captured |
 
-If the backend host or port changes, update:
+These are **manual demonstration results reported for the local project**, not independent benchmark results or proof of production readiness. The repository's automated test coverage is limited; comprehensive unit, API and database integration tests are future work. The application has not been deployed as a public production service.
 
-```text
-frontend/src/lib/axios.js
-```
+## Limitations and future work
 
-## Verification Status
+- Add comprehensive unit, API and MySQL integration tests.
+- Add repeatable end-to-end tests and CI checks.
+- Strengthen resume file validation, storage controls and retention handling.
+- Improve skill extraction for synonyms and formatting variations.
+- Review authorization, resource ownership and file-upload security.
+- Add deployment automation, HTTPS, monitoring, backups and operational documentation.
+- Improve accessibility and test responsive layouts across devices.
 
-CampusBridge was recovered from an earlier ZIP backup and cleaned for source control.
+## Team project and attribution
 
-The available archive contained frontend source files, a Java Spring Boot backend, MySQL scripts, compiled Java output, frontend dependencies, and uploaded resume files. Generated dependencies, compiled output, and uploaded/private files have been excluded from the cleaned source repository.
-
-The accompanying Java migration notes indicate that Maven builds and end-to-end MySQL/browser verification had not been completed. The current test suite contains an application-entry-point smoke test; comprehensive unit, API, and database integration tests remain outstanding.
-
-The backup does not contain the original Python backend, despite an older README referring to one. The available implementation is therefore documented as a Java Spring Boot application. No claim of verified Python-to-Java migration parity is made.
-
-**Build and runtime status must be updated after the project has been successfully built and tested in a local environment.**
-
-## Security and Privacy
-
-- Never commit `.env` files, database passwords, JWT secrets, or other private credentials.
-- Do not commit personal resumes, uploaded documents, or real student data.
-- Demo seed accounts are intended only for local development.
-- Review authentication, authorisation, file-upload validation, storage, and data-retention policies before deployment.
-- Configure secure database access, backups, logging, and monitoring before handling real user information.
-- This repository represents an academic/local application baseline and is not a production-hardened placement service.
-
-## Roadmap
-
-- Add comprehensive service and controller unit tests.
-- Introduce MySQL-backed integration testing.
-- Validate role-based authorisation and resource ownership across sensitive endpoints.
-- Improve resume-upload validation, storage, and retention.
-- Add reproducible local infrastructure and automated CI checks.
-- Complete and verify end-to-end workflows.
-- Document tested functionality with screenshots and demonstration data.
-
-## Contributors
-
-CampusBridge was developed as a collaborative academic project.
+SkillSync was developed as a collaborative academic project. This repository documents the shared implementation. Individual contributions should be described separately and accurately by each contributor; do not interpret the full project feature list as work completed independently by one person.
 
 ## License
 
-This project is licensed under the [MIT License](LICENSE).
+This project is licensed under the MIT License. See [LICENSE](LICENSE).
