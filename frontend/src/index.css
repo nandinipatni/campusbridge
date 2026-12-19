@@ -1,0 +1,135 @@
+/* FIX: @import must come before @tailwind directives */
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Dark mode (default) ───────────────────────────── */
+:root {
+  --bg-primary:   #0f172a;
+  --bg-secondary: #1e293b;
+  --bg-card:      #1e293b;
+  --bg-hover:     #263048;
+  --border:       rgba(255,255,255,0.08);
+  --text-primary: #f1f5f9;
+  --text-muted:   #94a3b8;
+  --text-subtle:  #475569;
+  --accent-indigo: #6366f1;
+  --accent-emerald: #10b981;
+  --accent-rose:   #f43f5e;
+  --accent-amber:  #f59e0b;
+  --glass-bg:      rgba(255,255,255,0.04);
+  --glass-border:  rgba(255,255,255,0.08);
+  --scrollbar-thumb: #334155;
+}
+
+/* ── Light mode ────────────────────────────────────── */
+.light {
+  --bg-primary:   #f8fafc;
+  --bg-secondary: #ffffff;
+  --bg-card:      #ffffff;
+  --bg-hover:     #f1f5f9;
+  --border:       rgba(0,0,0,0.08);
+  --text-primary: #0f172a;
+  --text-muted:   #475569;
+  --text-subtle:  #94a3b8;
+  --accent-indigo: #6366f1;
+  --accent-emerald: #10b981;
+  --accent-rose:   #f43f5e;
+  --accent-amber:  #f59e0b;
+  --glass-bg:      rgba(255,255,255,0.7);
+  --glass-border:  rgba(0,0,0,0.07);
+  --scrollbar-thumb: #cbd5e1;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4 { font-family: 'Syne', sans-serif; }
+
+.glass {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+}
+
+.glass-strong {
+  background: rgba(30,41,59,0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.light .glass-strong {
+  background: rgba(255,255,255,0.92);
+  border: 1px solid rgba(0,0,0,0.08);
+}
+
+.glow-indigo  { box-shadow: 0 0 20px rgba(99,102,241,0.35); }
+.glow-emerald { box-shadow: 0 0 20px rgba(16,185,129,0.35); }
+.glow-rose    { box-shadow: 0 0 20px rgba(244,63,94,0.35); }
+.glow-amber   { box-shadow: 0 0 20px rgba(245,158,11,0.35); }
+
+.match-high   { background: linear-gradient(135deg,#10b981,#059669); }
+.match-medium { background: linear-gradient(135deg,#f59e0b,#d97706); }
+.match-low    { background: linear-gradient(135deg,#f43f5e,#e11d48); }
+
+::-webkit-scrollbar           { width: 4px; height: 4px; }
+::-webkit-scrollbar-track     { background: transparent; }
+::-webkit-scrollbar-thumb     { background: var(--scrollbar-thumb); border-radius: 2px; }
+::-webkit-scrollbar-thumb:hover { background: #6366f1; }
+
+.page-enter { animation: pageEnter 0.35s cubic-bezier(0.16,1,0.3,1); }
+@keyframes pageEnter {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.gradient-text {
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #06b6d4 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.kanban-applied      { border-top-color: #64748b; }
+.kanban-screening    { border-top-color: #3b82f6; }
+.kanban-interviewing { border-top-color: #f59e0b; }
+.kanban-offered      { border-top-color: #6366f1; }
+.kanban-hired        { border-top-color: #10b981; }
+.kanban-rejected     { border-top-color: #f43f5e; }
+
+.hero-gradient {
+  background: radial-gradient(ellipse 80% 60% at 50% -10%, rgba(99,102,241,0.25) 0%, transparent 70%),
+              radial-gradient(ellipse 60% 50% at 80% 80%, rgba(16,185,129,0.12) 0%, transparent 60%),
+              var(--bg-primary);
+}
+
+.skill-tag { transition: all 0.2s ease; }
+.skill-tag:hover { transform: translateY(-1px); filter: brightness(1.15); }
+
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: rgba(99,102,241,0.5) !important;
+  box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+}
+
+/* Fix: select option background in dark mode */
+select option {
+  background-color: #1e293b;
+  color: #f1f5f9;
+}
+.light select option {
+  background-color: #ffffff;
+  color: #0f172a;
+}

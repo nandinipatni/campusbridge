@@ -1,0 +1,28 @@
+# Java / Maven
+**/target/
+*.class
+*.jar
+
+# Node / Vite
+**/node_modules/
+**/dist/
+npm-debug.log*
+
+# Runtime uploads and user data
+**/uploads/
+*.pdf
+!docs/**/*.pdf
+
+# Secrets and local configuration
+.env
+.env.*
+!.env.example
+**/application-local.properties
+
+# IDE / OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+*.log
